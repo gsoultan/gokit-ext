@@ -1,9 +1,14 @@
 package consumer
 
-import "github.com/rabbitmq/rabbitmq-stream-go-client/pkg/stream"
+import (
+	"gokit-ext/consumer"
+
+	"github.com/rabbitmq/rabbitmq-stream-go-client/pkg/amqp"
+	"github.com/rabbitmq/rabbitmq-stream-go-client/pkg/stream"
+)
 
 type Parameter struct {
 	StreamName      string
-	MessageHandler  stream.MessagesHandler
 	ConsumerOptions *stream.ConsumerOptions
+	Encode          consumer.EncodeResponseFunc[*amqp.Message]
 }

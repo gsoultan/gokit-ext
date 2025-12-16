@@ -1,13 +1,17 @@
 package rabbitmq
 
 import (
-	stream_providers "gokit-ext/stream-providers"
+	sp "gokit-ext/stream-providers"
 
 	str "github.com/rabbitmq/rabbitmq-stream-go-client/pkg/stream"
 )
 
 type connection[T any] struct {
 	env *str.Environment
+}
+
+func (c *connection[T]) Close() (err error) {
+	return c.env.Close()
 }
 
 func (c *connection[T]) GetConnection() *str.Environment {
@@ -22,7 +26,7 @@ func (c *connection[T]) makeConnection(options *str.EnvironmentOptions) (err err
 	return nil
 }
 
-func NewConnection(options *str.EnvironmentOptions) stream_providers.Connection[*str.Environment] {
+func NewConnection(options *str.EnvironmentOptions) sp.Connection[*str.Environment] {
 	a := new(connection[*str.Environment])
 	if err := a.makeConnection(options); err != nil {
 		panic(err)
